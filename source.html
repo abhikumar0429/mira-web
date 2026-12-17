@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#FAF6F0,#1C1916);--card:light-dark(#F4EDE3,#28241F);--box:light-dark(#EBF1E1,#34402E);--box2:light-dark(#F7F3EA,#272E23);--boxline:light-dark(#D8E2C8,rgba(181,196,161,.30));--hi:light-dark(#FFFFFF,#302A24);--ink:light-dark(#3A3532,#F1EBE3);--mut:light-dark(#6E655E,#B9AEA4);
---line:light-dark(#E2DDD4,#3A342E);--sage:light-dark(#E3E8DA,#2A3024);--olive:light-dark(#5E6B4E,#B5C4A1);
+--line:light-dark(#E2DDD4,#3A342E);--sage:light-dark(#E3E8DA,#2A3024);--olive:light-dark(#5E6B4E,#B5C4A1);--sakhi:light-dark(#3F4F33,#8FA878);
 --rose:light-dark(#F3DED8,#3D2A26);--roseink:light-dark(#8A4F42,#F0BDAE);
 --btn:light-dark(#A8604A,#D98C72);--btnink:light-dark(#fff,#1C1916);--btnhi:#C87D65;--link:light-dark(#9E5A44,#E39A80);
 --apri:#E8B86D;--apriink:#3A3532;--warn:light-dark(#FBEBD0,#3A2E18);--warnink:light-dark(#6B4A12,#F2CF8E);
@@ -110,7 +110,7 @@ a{color:var(--link)}
 #loginf .alert.warn{background:var(--bg);color:var(--ink);border:1px dashed var(--olive)}
 #loginf .alert.warn b{color:var(--olive)}
 #loginf .gh{color:var(--olive)}
-.hero .wmline{color:var(--olive)}
+.hero .wmline{color:var(--olive);font-size:28px}:root[data-theme=dark] .hero .wmline{color:#CBD8BA}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .wmline{color:#CBD8BA}}.wmline .sakhi{font-size:36px;color:var(--sakhi)}
 .wm{gap:0!important;font-size:36px!important;padding-top:10px!important}
 .wmk{position:relative;display:inline-block;font:400 1em/1 Amita,serif;white-space:nowrap;color:var(--btn);transform:scaleY(1.15);transform-origin:50% 85%}.wmk .i{position:relative;display:inline-block}.wmk .i::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-.1em;width:.36em;height:.16em;border:.05em solid var(--apri);border-top:none;border-radius:0 0 .36em .36em;box-sizing:border-box}.wmk .i::after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-.18em;width:.11em;height:.11em;border-radius:50%;background:var(--apri)}.wmk .x{display:inline-block;margin-left:.02em;transform:scaleY(1.3);transform-origin:50% 100%}.wmk .m{font-family:'Tiro Devanagari Sanskrit',serif;margin-right:.02em}
 .wmline .wmk{color:var(--btn)}
@@ -187,7 +187,7 @@ a.btn.pri{background:var(--btn);color:var(--btnink)}
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--olive)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 36V18"/><path d="M20 22c-8 0-12-5-12-12 8 0 12 5 12 12z" fill="var(--sage)"/><path d="M20 18c0-7 4-11 12-11 0 7-4 11-12 11z" fill="var(--rose)" stroke="var(--btnhi)"/><circle cx="20" cy="36" r="1.5" fill="var(--olive)"/></svg><h1 class="wm"><span class="wmk" role="img" aria-label="Mira"><span aria-hidden="true"><span class="m">M</span><span class="i">I</span>र<span class="x">!</span></span></span></h1><div class="who" id="who">IUI &amp; IVF companion</div><button class="lang" id="langBtn" aria-label="Change language">हिंदी</button></div>
+  <div class="brand"><svg width="52" height="52" viewBox="0 0 120 120" fill="none" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--sage)" stroke="none"/><circle cx="86" cy="30" r="10" fill="var(--apri)" stroke="none" opacity=".9"/><path d="M60 100V52" stroke="var(--olive)"/><path d="M60 72c-16 0-26-9-26-25 16 0 26 9 26 25z" fill="var(--bg)" stroke="var(--olive)"/><path d="M60 60c0-15 9-24 25-24 0 15-9 24-25 24z" fill="var(--rose)" stroke="var(--btnhi)"/><path d="M60 52c-3-7-1-13 4-17" stroke="var(--olive)"/><path d="M38 100h44" stroke="var(--olive)"/></svg><h1 class="wm"><span class="wmk" role="img" aria-label="Mira"><span aria-hidden="true"><span class="m">M</span><span class="i">I</span>र<span class="x">!</span></span></span></h1><div class="who" id="who">IUI &amp; IVF companion</div><button class="lang" id="langBtn" aria-label="Change language">हिंदी</button></div>
   <nav class="vine" id="journey" aria-label="Treatment journey"></nav>
 </div></header>
 <nav class="bnav" id="tabsWrap" hidden><div class="in" id="tabs" role="tablist"></div></nav>
@@ -197,7 +197,7 @@ a.btn.pri{background:var(--btn);color:var(--btnink)}
 {
 /* ================= i18n ================= */
 const T={
-en:{tag:'IUI & IVF companion',going:'Going through',been:'Been there',sample:'Sample',
+en:{tag:'Mira · IUI & IVF companion',going:'Going through',been:'Been there',sample:'Sample',
  tabs:{circle:'Circle',ai:'Ask AI',doctor:'Doctor list',guide:'Guide',me:'Me'},
  login_h:'Your private space for IUI and IVF.',step1:'Step 1 of 2 · Mobile number',step2:'Step 2 of 2 · Verify',privacy_line:'Your number is only for sign-in. It is never shown on posts or shared.',ob_step:'Step {0} of 3',ob_q1:'Which treatment are you on?',ob_IUI:'Intrauterine insemination',ob_IVF:'In vitro fertilisation',ob_q3:'You’re all set',ob_you_appear:'You’ll appear as',ob_start:'I understand · Start',back:'Back',ai_popular:'Popular questions',visit_off:'Save a question first',login_p:'Sign in with your mobile number. It is used only to sign in and is never shown to anyone.',
  phone:'Mobile number',send_otp:'Get OTP',otp:'Enter the 6-digit OTP',verify:'Verify & continue',resend:'Resend OTP',resend_in:'Resend in {0}s',change:'Change number',
@@ -232,7 +232,7 @@ en:{tag:'IUI & IVF companion',going:'Going through',been:'Been there',sample:'Sa
  pt_hi:'Hi, I wanted to share something with you.',pt_stage:'I’m at the "{0}" stage of my {1} right now.',pt_help:'What would help me most this week:',pt_end:'Thank you for being with me in this. — sent from Mira',
  t_posted:'Posted to your circle',t_posted2:'Posted. Women at {0} will see it.',more:'More',t_reply:'Reply shared',t_saved:'Saved to your doctor list',t_added:'Added',t_reported:'Reported. A moderator will review it.',t_del:'Question deleted',undo:'Undo',t_copied:'Copied {0} questions',t_nocopy:'Copy isn’t allowed here',t_stage:'Stage updated',t_wiped:'Your data is deleted',t_note:'Note saved',t_more:'Add a little more detail',t_write:'Write something first',t_err:'Couldn’t save. Try again.',t_full:'Mira is full right now. Please tell the organiser.',t_ro:'You can read but not post here.',
  ago_m:'{0} min ago',ago_h:'{0} h ago',ago_d:'{0} d ago',popular:'Popular in your circle',about:'Posts about “{0}” · all stages',clear:'Clear',no_topic:'No posts on this yet. Be the first to ask.',pt_k1:'How to support me',pt_k2:'Plan a day together',pt_day:'Can we keep one day this week just for us? No hospital or treatment talk unless I bring it up.',pt_idea:'Maybe a walk, a movie at home and my favourite food.',pt_day_end:'It would mean a lot to me. — sent from Mira'},
-hi:{tag:'IUI और IVF में आपके साथ',going:'इलाज चल रहा है',been:'अनुभवी',sample:'नमूना',
+hi:{tag:'Mira · IUI और IVF में आपके साथ',going:'इलाज चल रहा है',been:'अनुभवी',sample:'नमूना',
  tabs:{circle:'सर्कल',ai:'AI से पूछें',doctor:'डॉक्टर सूची',guide:'गाइड',me:'मैं'},
  login_h:'IUI और IVF के लिए आपकी निजी जगह।',step1:'चरण 1/2 · मोबाइल नंबर',step2:'चरण 2/2 · पुष्टि करें',privacy_line:'आपका नंबर सिर्फ़ साइन-इन के लिए है। यह पोस्ट पर कभी नहीं दिखता, न किसी से साझा होता है।',ob_step:'चरण {0}/3',ob_q1:'आपका कौन-सा इलाज चल रहा है?',ob_IUI:'इंट्रायूटेराइन इनसेमिनेशन',ob_IVF:'इन विट्रो फ़र्टिलाइज़ेशन',ob_q3:'सब तैयार है',ob_you_appear:'आप इस नाम से दिखेंगी',ob_start:'मैं समझती हूँ · शुरू करें',back:'वापस',ai_popular:'लोकप्रिय सवाल',visit_off:'पहले कोई सवाल सेव करें',login_p:'अपने मोबाइल नंबर से साइन इन करें। यह सिर्फ़ साइन इन के लिए है और किसी को नहीं दिखता।',
  phone:'मोबाइल नंबर',send_otp:'OTP पाएं',otp:'6 अंकों का OTP डालें',verify:'पुष्टि करें और आगे बढ़ें',resend:'OTP फिर से भेजें',resend_in:'{0} सेकंड में फिर भेजें',change:'नंबर बदलें',
@@ -373,7 +373,7 @@ function tabs(){const w=$('tabsWrap');const on=!!(S.profile&&S.authed);w.hidden=
  $('tabs').innerHTML=['circle','ai','doctor','guide','me'].map(k=>`<button class="tab ${S.tab===k?'on':''}" role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${ico(k)}${esc(T[S.lang].tabs[k])}${k==='doctor'&&pend?`<span class="dotn ${S.bump?'bump':''}">${pend}</span>`:''}</button>`).join('')}
 
 function loginView(){const L=S.login,wait=Math.max(0,Math.ceil((L.until-Date.now())/1000));
- return `<section class="hero"><div class="art">${HERO}<p class="wmline" lang="hi"><span class="wmk" role="img" aria-label="Mira" style="font-size:36px"><span aria-hidden="true"><span class="m">M</span><span class="i">I</span>र<span class="x">!</span></span></span>,<br>तुम अकेली नहीं</p></div><div><h2>${t('login_h')}</h2><p>${t('login_p')}</p></div>
+ return `<section class="hero"><div class="art"><p class="wmline" lang="hi"><span class="sakhi">सखी,</span><br>तुम अकेली नहीं</p></div><div><h2>${t('login_h')}</h2><p>${t('login_p')}</p></div>
  <form id="loginf" class="card" novalidate><p class="step"><i class="on"></i><i class="${L.sent?'on':''}"></i>${L.sent?t('step2'):t('step1')}</p>
  ${!L.sent?`<label for="ph">${t('phone')}</label>
   <div class="row" style="flex-wrap:nowrap"><span class="cc">+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" value="${esc(L.phone)}"></div>
@@ -397,7 +397,7 @@ function onboarding(){const p=S.ob||(S.ob={alias:alias(),treatment:'',stage:'',b
  <p class="note" style="margin-top:12px">${t('consent')}</p>
  <button class="pri" id="ob-go" type="submit" style="width:100%;margin-top:6px">${t('ob_start')}</button>
  <p class="note" id="ob-err" role="alert"></p>`;
- return `<section class="hero"><div class="art">${HERO}</div>
+ return `<section class="hero">
  <div><h2>${t('hero_h')}</h2><p>${t('hero_p')}</p></div>
  <form id="obf" class="card">${dots}${body}</form>
  ${step===1?`<div class="promise"><div>${t('pr1')}</div><div>${t('pr2')}</div><div>${t('pr3')}</div></div>`:''}
