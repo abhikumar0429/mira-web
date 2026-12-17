@@ -28,6 +28,16 @@ async function signedInUser(req) {
 }
 
 export default async function handler(req, res) {
+  // Open /api/ask in a browser to see what is set up (no secrets are shown).
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      claude_key_set: !!process.env.ANTHROPIC_API_KEY,
+      supabase_url_set: !!SUPABASE_URL,
+      supabase_anon_key_set: !!SUPABASE_ANON_KEY,
+      auth_mode: process.env.AUTH_MODE || 'demo',
+      note: 'If a value is false, add it in Vercel > Settings > Environment Variables, then Redeploy.'
+    });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (!client) return res.status(503).json({ error: 'AI is not set up', code: 'sampling_disabled' });
 
@@ -49,9 +59,10 @@ export default async function handler(req, res) {
     const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('').trim();
     return res.status(200).json({ text });
   } catch (err) {
+    console.error('Ask AI failed:', err?.status, err?.message);
     if (err instanceof Anthropic.RateLimitError) return res.status(429).json({ error: 'AI is busy', code: 'rate_limited' });
     if (err instanceof Anthropic.AuthenticationError) return res.status(503).json({ error: 'AI key is wrong', code: 'sampling_disabled' });
-    if (err instanceof Anthropic.APIError) return res.status(502).json({ error: 'AI error', code: 'error' });
+    if (err instanceof Anthropic.APIError) return res.status(502).json({ error: 'AI error: ' + (err.status || '') + ' ' + String(err.message || '').slice(0, 160), code: 'error' });
     return res.status(500).json({ error: 'Server error', code: 'error' });
   }
 }
