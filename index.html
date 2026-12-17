@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Tiro+Devanagari+Sanskrit&family=Rozha+One&family=Playfair+Display:wght@700&family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#FAF6F0,#1C1916);--card:light-dark(#F4EDE3,#28241F);--hi:light-dark(#FFFFFF,#302A24);--ink:light-dark(#3A3532,#F1EBE3);--mut:light-dark(#6E655E,#B9AEA4);
+--bg:light-dark(#FAF6F0,#1C1916);--card:light-dark(#F4EDE3,#28241F);--box:light-dark(#EBF1E1,#34402E);--box2:light-dark(#F7F3EA,#272E23);--boxline:light-dark(#D8E2C8,rgba(181,196,161,.30));--hi:light-dark(#FFFFFF,#302A24);--ink:light-dark(#3A3532,#F1EBE3);--mut:light-dark(#6E655E,#B9AEA4);
 --line:light-dark(#E2DDD4,#3A342E);--sage:light-dark(#E3E8DA,#2A3024);--olive:light-dark(#5E6B4E,#B5C4A1);
 --rose:light-dark(#F3DED8,#3D2A26);--roseink:light-dark(#8A4F42,#F0BDAE);
 --btn:light-dark(#A8604A,#D98C72);--btnink:light-dark(#fff,#1C1916);--btnhi:#C87D65;--link:light-dark(#9E5A44,#E39A80);
@@ -65,7 +65,7 @@ a{color:var(--link)}
 .view{animation:in .18s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .note{font-size:14px;color:var(--mut)}
-.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin:12px 0}
+.card{background:linear-gradient(165deg,var(--box),var(--box2));border:1px solid var(--boxline);border-radius:var(--r);padding:14px 16px;margin:12px 0}
 .ask{background:var(--hi);box-shadow:0 1px 2px rgb(58 53 50/.06),0 6px 20px -8px rgb(58 53 50/.18)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
@@ -137,7 +137,7 @@ a{color:var(--link)}
 .wmline{font:700 24px/1.35 Amita,serif;color:var(--btn);margin:0 0 6px}
 .hero h2{font-size:clamp(28px,5.5vw,38px)}
 .promise{display:grid;gap:8px}
-.promise div{background:var(--card);border-radius:14px;padding:10px 14px}
+.promise div{background:linear-gradient(165deg,var(--box),var(--box2));border:1px solid var(--boxline);border-radius:14px;padding:10px 14px}
 .ai-a{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
 .ai-q{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px;margin:6px 0}
 .ai-q span{flex:1}
