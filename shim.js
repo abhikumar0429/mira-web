@@ -14,6 +14,29 @@
   const ref = new URL(cfg.supabaseUrl).hostname.split('.')[0];
   const TABLE = 'docs';
 
+  // Phones pause background tabs, so the hourly sign-in refresh can be missed.
+  // Before each call make sure the session is fresh, and retry once if the server says it expired.
+  async function fresh() {
+    const { data } = await sb.auth.getSession();
+    const s = data.session;
+    if (s && s.expires_at && s.expires_at * 1000 < Date.now() + 60000) {
+      try { await sb.auth.refreshSession(); } catch (e) {}
+    }
+  }
+  const expired = e => !!e && (e.code === 'PGRST301' || e.code === 'PGRST303' || /jwt/i.test(e.message || ''));
+  async function run(make) {
+    await fresh();
+    let r = await make();
+    if (expired(r.error)) { try { await sb.auth.refreshSession(); } catch (e) {} r = await make(); }
+    return r;
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { sb.auth.startAutoRefresh(); fresh(); }
+  });
+  // Reports and feedback are write-only: plain insert, because "insert or update"
+  // also needs read access, which these lists deliberately don't give.
+  const WRITE_ONLY = new Set(['reports', 'feedback']);
+
   const fail = (e, code) => Object.assign(new Error(e?.message || String(e)), { code: code || e?.code || 'error' });
 
   /* ---------- documents ---------- */
@@ -22,11 +45,18 @@
       id,
       async set(data) {
         const ts = typeof data?.ts === 'number' ? data.ts : Date.now();
-        const { error } = await sb.from(TABLE).upsert({ coll, id, data, ts }, { onConflict: 'coll,id' });
-        if (error) throw fail(error, error.code === '42501' ? 'invalid_argument' : 'error');
+        const row = { coll, id, data, ts };
+        const { error } = await run(() => WRITE_ONLY.has(coll)
+          ? sb.from(TABLE).insert(row)
+          : sb.from(TABLE).upsert(row, { onConflict: 'coll,id' }));
+        if (!error) return;
+        if (WRITE_ONLY.has(coll) && error.code === '23505') return; // already saved
+        // Only a refusal on the shared circle means posting is really off.
+        const blocked = error.code === '42501' && (coll === 'posts' || coll === 'replies');
+        throw fail(error, blocked ? 'invalid_argument' : 'error');
       },
       async delete() {
-        const { error } = await sb.from(TABLE).delete().eq('coll', coll).eq('id', id);
+        const { error } = await run(() => sb.from(TABLE).delete().eq('coll', coll).eq('id', id));
         if (error) throw fail(error);
       }
     };
@@ -40,10 +70,11 @@
       onSnapshot(next, onErr) {
         let stopped = false, timer = null;
         async function load() {
-          let q = sb.from(TABLE).select('id,data,ts').eq('coll', coll);
-          q = q.order('ts', { ascending: !order || order.dir !== 'desc' });
-          if (limit) q = q.limit(limit);
-          const { data, error } = await q;
+          const { data, error } = await run(() => {
+            let q = sb.from(TABLE).select('id,data,ts').eq('coll', coll);
+            q = q.order('ts', { ascending: !order || order.dir !== 'desc' });
+            return limit ? q.limit(limit) : q;
+          });
           if (stopped) return;
           if (error) { onErr && onErr(fail(error)); return; }
           next({
@@ -56,8 +87,10 @@
           .on('postgres_changes', { event: '*', schema: 'public', table: TABLE, filter: 'coll=eq.' + coll }, later)
           .subscribe();
         const poll = setInterval(load, 20000); // safety net if realtime drops
+        const wake = () => { if (document.visibilityState === 'visible') later(); };
+        document.addEventListener('visibilitychange', wake);
         load();
-        return () => { stopped = true; clearInterval(poll); clearTimeout(timer); sb.removeChannel(ch); };
+        return () => { stopped = true; clearInterval(poll); document.removeEventListener('visibilitychange', wake); clearTimeout(timer); sb.removeChannel(ch); };
       }
     };
   }
@@ -75,6 +108,7 @@
 
   /* ---------- ask Claude via /api/ask ---------- */
   async function sample(prompt, opts) {
+    await fresh();
     const { data } = await sb.auth.getSession();
     const token = data.session?.access_token;
     if (!token) throw fail('Not signed in', 'not_granted');
