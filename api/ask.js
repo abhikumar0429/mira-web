@@ -2,8 +2,8 @@
 // The Claude API key lives only here, in the ANTHROPIC_API_KEY environment variable.
 import Anthropic from '@anthropic-ai/sdk';
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
 
 // Small per-instance limit so one account can't run up the bill during a demo.
