@@ -16,6 +16,10 @@ create table if not exists public.docs (
 
 create index if not exists docs_coll_ts on public.docs (coll, ts);
 
+-- Newer Supabase projects don't give signed-in users table access automatically.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.docs to authenticated;
+
 alter table public.docs enable row level security;
 
 drop policy if exists "read shared and own" on public.docs;
