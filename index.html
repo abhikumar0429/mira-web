@@ -47,7 +47,7 @@ a{color:var(--link)}
 .vine ol::before{content:"";position:absolute;left:9%;right:9%;top:9px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--olive) var(--p,0%),var(--line) var(--p,0%))}
 .vine li{flex:1;text-align:center}
 .vine button{background:transparent;border:0;padding:0 2px 6px;min-height:48px;font-weight:500;font-size:12px;line-height:1.2;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;border-radius:10px}
-.vine .viewing{color:var(--olive);font-weight:700}
+.vine .viewing{color:var(--olive);font-weight:700}.vine .dot{transition:background .25s,border-color .25s,box-shadow .25s}.vine button.viewing .dot{background:var(--apri);border-color:var(--apri);box-shadow:0 0 0 4px color-mix(in srgb,var(--apri) 30%,transparent)}.vine ol:has(.viewing) .on:not(.viewing) .dot{background:var(--bg);box-shadow:none;border-color:var(--apri)}
 .vine .viewing::after{content:"";width:22px;height:3px;border-radius:2px;background:var(--olive)}
 .vine .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);position:relative;z-index:1}
 .vine .done .dot{border-color:var(--olive);background:var(--olive)}
