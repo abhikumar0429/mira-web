@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Tiro+Devanagari+Sanskrit&family=Rozha+One&family=Playfair+Display:wght@700&family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---bg:light-dark(#FAF6F0,#1C1916);--card:light-dark(#F4EDE3,#28241F);--box:light-dark(#EBF1E1,#34402E);--box2:light-dark(#F7F3EA,#272E23);--boxline:light-dark(#D8E2C8,rgba(181,196,161,.30));--hi:light-dark(#FFFFFF,#302A24);--ink:light-dark(#3A3532,#F1EBE3);--mut:light-dark(#6E655E,#B9AEA4);
---line:light-dark(#E2DDD4,#3A342E);--sage:light-dark(#E3E8DA,#2A3024);--olive:light-dark(#5E6B4E,#B5C4A1);--sakhi:light-dark(#3F4F33,#8FA878);
---rose:light-dark(#F3DED8,#3D2A26);--roseink:light-dark(#8A4F42,#F0BDAE);
---btn:light-dark(#A8604A,#D98C72);--btnink:light-dark(#fff,#1C1916);--btnhi:#C87D65;--link:light-dark(#9E5A44,#E39A80);
---apri:#E8B86D;--apriink:#3A3532;--warn:light-dark(#FBEBD0,#3A2E18);--warnink:light-dark(#6B4A12,#F2CF8E);
---red:light-dark(#A3322A,#FF9C8F);--redbg:light-dark(#F9E3DF,#3B1A16);--r:18px}
+--bg:#1C1916;--card:#28241F;--box:#22301C;--box2:#151D12;--boxline:rgba(181,196,161,.22);--hi:#302A24;--ink:#F1EBE3;--mut:#B9AEA4;
+--line:#3A342E;--sage:#2A3024;--olive:#B5C4A1;--sakhi:#8FA878;
+--rose:#3D2A26;--roseink:#F0BDAE;
+--btn:#D98C72;--btnink:#1C1916;--btnhi:#C87D65;--link:#E39A80;
+--apri:#E8B86D;--apriink:#3A3532;--warn:#3A2E18;--warnink:#F2CF8E;
+--red:#FF9C8F;--redbg:#3B1A16;--r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -101,7 +101,7 @@ a{color:var(--link)}
 .empty{text-align:center;padding:22px 10px;color:var(--mut)}
 .empty svg{display:block;margin:0 auto 8px}
 .hero{display:grid;gap:14px}
-#loginf{background:var(--sage);border:1px solid color-mix(in srgb,var(--olive) 22%,transparent);padding:18px}
+#loginf{background:linear-gradient(165deg,var(--box),var(--box2));border:1px solid color-mix(in srgb,var(--olive) 22%,transparent);padding:18px}
 .hero .step{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 'Baloo 2',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin:0 0 10px}
 .hero .step i{width:18px;height:3px;border-radius:2px;background:var(--olive);opacity:.35}
 .hero .step i.on{opacity:1}
@@ -171,7 +171,7 @@ a{color:var(--link)}
 .otp{font-size:24px;letter-spacing:10px;text-align:center;font-weight:700}
 .lang{margin-left:8px;min-height:36px;padding:4px 12px;font-size:14px;border-radius:20px;background:var(--bg)}
 .nudge{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:color-mix(in srgb,var(--apri) 22%,var(--bg));border:0;border-radius:var(--r);padding:12px 14px;margin:12px 0;font-weight:500;color:var(--ink)}
-.nudge svg{flex:none;color:light-dark(#9A6A1E,var(--apri))}.nudge span{flex:1}.nudge b{color:var(--link);white-space:nowrap}
+.nudge svg{flex:none;color:var(--apri)}.nudge span{flex:1}.nudge b{color:var(--link);white-space:nowrap}
 .peer{display:block;width:100%;text-align:left;font-weight:400;background:var(--bg);border:0;border-left:3px solid var(--apri);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0;font-size:15px;min-height:0}
 .src{margin:4px 0;padding-left:20px;font-size:15px}.src a{overflow-wrap:anywhere}
 .scrim{position:fixed;inset:0;background:rgba(30,25,22,.45);z-index:20}
